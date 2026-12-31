@@ -1,0 +1,1688 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>For Nusba — New Year 2027</title>
+    <meta name="description" content="A personal New Year 2027 wish website crafted with love for Nusba by Fardin." />
+    <meta property="og:title" content="For Nusba — New Year 2027" />
+    <meta property="og:description" content="A personal New Year 2027 wish website crafted with love for Nusba by Fardin." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-soft: #fff7f9;
+        --surface: #ffffff;
+        --pink-50: #fdf2f5;
+        --pink-100: #fce5ec;
+        --pink-200: #f7ccd9;
+        --pink-300: #efa3ba;
+        --pink-400: #e37898;
+        --pink-500: #cf5679;
+        --pink-600: #b84266;
+        --ink: #382b30;
+        --ink-muted: #6e5860;
+        --border: #f3d5de;
+        --shadow: 0 10px 30px rgba(207, 86, 121, 0.1);
+        --font-sans: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(circle at 18% 12%, #fff5f8 0%, #ffffff 48%, #fff8fa 100%);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Ambient layers */
+      #floating-hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .float-heart {
+        position: absolute;
+        bottom: -28px;
+        color: var(--pink-300);
+        opacity: 0;
+        user-select: none;
+        animation: heartDrift linear forwards;
+        will-change: transform, opacity;
+      }
+
+      @keyframes heartDrift {
+        0% {
+          transform: translate3d(0, 0, 0) scale(0.75) rotate(0deg);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.42;
+        }
+        82% {
+          opacity: 0.28;
+        }
+        100% {
+          transform: translate3d(var(--drift, 24px), -108vh, 0) scale(1.05) rotate(var(--rot, 18deg));
+          opacity: 0;
+        }
+      }
+
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      #sparkle-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 40;
+      }
+
+      .click-sparkle {
+        position: fixed;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        animation: sparklePop 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        will-change: transform, opacity;
+      }
+
+      @keyframes sparklePop {
+        0% {
+          transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+          opacity: 1;
+        }
+        55% {
+          opacity: 0.95;
+        }
+        100% {
+          transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--sr));
+          opacity: 0;
+        }
+      }
+
+      /* App Shell */
+      .app-shell {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100dvh;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+      }
+
+      @supports (height: 100dvh) {
+        .app-shell {
+          height: 100dvh;
+        }
+      }
+
+      .card {
+        position: relative;
+        width: 100%;
+        max-width: 620px;
+        height: 100%;
+        max-height: 760px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* Top bar */
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--pink-100);
+        background: #ffffff;
+        flex-shrink: 0;
+        gap: 10px;
+      }
+
+      .brand-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--pink-500);
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .brand-label svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .music-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--pink-200);
+        background: var(--pink-50);
+        color: var(--pink-600);
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        flex-shrink: 0;
+      }
+
+      .music-btn:hover {
+        background: var(--pink-100);
+        border-color: var(--pink-300);
+      }
+
+      .music-btn:active {
+        transform: scale(0.96);
+      }
+
+      .music-btn.playing {
+        background: var(--pink-500);
+        border-color: var(--pink-500);
+        color: #ffffff;
+      }
+
+      .music-bars {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 1.5px;
+        height: 11px;
+        width: 11px;
+        justify-content: center;
+      }
+
+      .music-bars span {
+        display: block;
+        width: 2px;
+        height: 4px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: height 0.2s ease;
+      }
+
+      .music-btn.playing .music-bars span:nth-child(1) {
+        animation: eq 0.9s ease-in-out infinite;
+      }
+      .music-btn.playing .music-bars span:nth-child(2) {
+        animation: eq 0.7s ease-in-out 0.15s infinite;
+      }
+      .music-btn.playing .music-bars span:nth-child(3) {
+        animation: eq 1.05s ease-in-out 0.3s infinite;
+      }
+
+      @keyframes eq {
+        0%, 100% { height: 3px; }
+        50% { height: 11px; }
+      }
+
+      /* Pages Container */
+      .pages-viewport {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      .page {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 16px 20px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(14px);
+        transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.38s;
+      }
+
+      .page.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      }
+
+      .page.leaving-back {
+        transform: translateY(14px);
+      }
+
+      .page.leaving-next {
+        transform: translateY(-14px);
+      }
+
+      .page-center {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
+      }
+
+      /* Subtle heartbeat icon */
+      .heart-emblem {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--pink-50);
+        border: 1px solid var(--pink-200);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--pink-500);
+        margin-bottom: 4px;
+        animation: gentleBeat 2.4s ease-in-out infinite;
+      }
+
+      .heart-emblem svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      @keyframes gentleBeat {
+        0%, 100% { transform: scale(1); }
+        14% { transform: scale(1.09); }
+        28% { transform: scale(1); }
+        42% { transform: scale(1.06); }
+        56% { transform: scale(1); }
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--pink-400);
+      }
+
+      .title-lg {
+        font-size: clamp(22px, 5.2vw, 30px);
+        font-weight: 700;
+        line-height: 1.28;
+        color: var(--ink);
+        letter-spacing: -0.015em;
+      }
+
+      .title-accent {
+        color: var(--pink-500);
+      }
+
+      .subtitle {
+        font-size: clamp(16px, 3.8vw, 19px);
+        font-weight: 500;
+        color: var(--pink-600);
+      }
+
+      .divider {
+        width: 54px;
+        height: 2px;
+        border-radius: 99px;
+        background: linear-gradient(90deg, transparent, var(--pink-300), transparent);
+        margin: 4px auto;
+      }
+
+      .year-badge {
+        font-size: clamp(46px, 13vw, 68px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--pink-500);
+        margin: 2px 0;
+      }
+
+      .lead-text {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink-muted);
+        max-width: 400px;
+      }
+
+      /* Buttons */
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1px solid var(--pink-500);
+        background: var(--pink-500);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 14.5px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(207, 86, 121, 0.22);
+        transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        margin-top: 8px;
+      }
+
+      .btn-primary:hover {
+        background: var(--pink-600);
+        border-color: var(--pink-600);
+        box-shadow: 0 8px 20px rgba(184, 66, 102, 0.26);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.97);
+      }
+
+      .btn-nav {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+        min-width: 78px;
+      }
+
+      .btn-nav:active:not(:disabled) {
+        transform: scale(0.96);
+      }
+
+      .btn-back {
+        border: 1px solid var(--pink-200);
+        background: #ffffff;
+        color: var(--pink-600);
+      }
+
+      .btn-back:hover:not(:disabled) {
+        background: var(--pink-50);
+        border-color: var(--pink-300);
+      }
+
+      .btn-next {
+        border: 1px solid var(--pink-500);
+        background: var(--pink-500);
+        color: #ffffff;
+      }
+
+      .btn-next:hover:not(:disabled) {
+        background: var(--pink-600);
+        border-color: var(--pink-600);
+      }
+
+      .btn-nav:disabled {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .btn-nav svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* Section Heading for Reading / Content Pages */
+      .page-heading {
+        flex-shrink: 0;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .page-heading h2 {
+        font-size: clamp(18px, 4.4vw, 22px);
+        font-weight: 700;
+        color: var(--pink-600);
+        line-height: 1.3;
+      }
+
+      .page-heading .thin-line {
+        width: 40px;
+        height: 2px;
+        background: var(--pink-200);
+        border-radius: 99px;
+        margin: 5px auto 0;
+      }
+
+      /* Scrollable reading area (strictly inside page) */
+      .scroll-box {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 14px;
+        border: 1px solid var(--pink-100);
+        border-radius: 14px;
+        background: var(--bg-soft);
+        scrollbar-width: thin;
+        scrollbar-color: var(--pink-200) transparent;
+      }
+
+      .scroll-box::-webkit-scrollbar {
+        width: 5px;
+      }
+      .scroll-box::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .scroll-box::-webkit-scrollbar-thumb {
+        background: var(--pink-200);
+        border-radius: 999px;
+      }
+
+      .wish-content p {
+        font-size: 14.8px;
+        line-height: 1.66;
+        color: var(--ink);
+        margin-bottom: 10px;
+        text-align: left;
+      }
+
+      .wish-content p:last-child {
+        margin-bottom: 0;
+      }
+
+      .wish-date {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--pink-600);
+        margin-bottom: 6px !important;
+      }
+
+      .wish-salutation {
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 10px !important;
+      }
+
+      .sorry-block {
+        margin: 8px 0 12px;
+        padding: 9px 12px;
+        background: #ffffff;
+        border-left: 3px solid var(--pink-400);
+        border-radius: 0 10px 10px 0;
+        border-top: 1px solid var(--pink-100);
+        border-right: 1px solid var(--pink-100);
+        border-bottom: 1px solid var(--pink-100);
+      }
+
+      .sorry-block p {
+        font-size: 14.2px;
+        line-height: 1.5;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+
+      .sorry-block p:last-child {
+        margin-bottom: 0;
+      }
+
+      .wish-highlight {
+        font-weight: 600;
+        color: var(--pink-600) !important;
+      }
+
+      .wish-signoff {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--pink-200);
+        font-weight: 500;
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 14.8px;
+      }
+
+      /* Letter Card */
+      .letter-card {
+        background: #ffffff;
+        border: 1px solid var(--pink-200);
+        border-top: 3px solid var(--pink-400);
+        border-radius: 14px;
+        padding: 16px 16px;
+        box-shadow: 0 4px 14px rgba(207, 86, 121, 0.06);
+      }
+
+      .letter-card p {
+        font-size: 15px;
+        line-height: 1.68;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+
+      .letter-card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .letter-card .letter-salutation {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--pink-600);
+      }
+
+      .letter-card .letter-proposal {
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--pink-600);
+        text-align: center;
+        padding: 6px 0 2px;
+      }
+
+      .letter-card .letter-sign {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--pink-200);
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      /* Timeline (Page 4) */
+      .timeline-wrap {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .timeline {
+        position: relative;
+        width: 100%;
+        max-width: 460px;
+        padding-left: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 8px;
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        background: linear-gradient(180deg, var(--pink-200), var(--pink-400));
+        border-radius: 99px;
+      }
+
+      .timeline-item {
+        position: relative;
+        padding: 12px 14px;
+        background: var(--bg-soft);
+        border: 1px solid var(--pink-100);
+        border-radius: 12px;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .timeline-item:hover {
+        border-color: var(--pink-300);
+        transform: translateX(2px);
+      }
+
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -25px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--pink-400);
+        border: 2px solid #ffffff;
+        box-shadow: 0 0 0 2px var(--pink-200);
+      }
+
+      .timeline-item.highlight {
+        background: var(--pink-50);
+        border-color: var(--pink-300);
+      }
+
+      .timeline-item.highlight::before {
+        background: var(--pink-500);
+        box-shadow: 0 0 0 3px var(--pink-200);
+      }
+
+      .timeline-date {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--pink-600);
+        line-height: 1.3;
+      }
+
+      .timeline-line {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--ink);
+        margin-top: 2px;
+        line-height: 1.4;
+      }
+
+      /* Gift Box (Secret Surprise Page) */
+      .surprise-stage {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .gift-trigger {
+        position: relative;
+        width: 132px;
+        height: 122px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        transition: transform 0.25s ease;
+        flex-shrink: 0;
+      }
+
+      .gift-trigger:not(.opened):hover {
+        transform: scale(1.05);
+      }
+
+      .gift-trigger:not(.opened) {
+        animation: giftWiggle 2.8s ease-in-out infinite;
+      }
+
+      @keyframes giftWiggle {
+        0%, 84%, 100% { transform: rotate(0deg); }
+        88% { transform: rotate(-3deg); }
+        92% { transform: rotate(3deg); }
+        96% { transform: rotate(-2deg); }
+      }
+
+      .gift-shadow {
+        position: absolute;
+        bottom: -4px;
+        width: 112px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(207, 86, 121, 0.16);
+      }
+
+      .gift-box-body {
+        position: relative;
+        width: 104px;
+        height: 76px;
+        background: linear-gradient(180deg, #fff5f8 0%, #fde6ee 100%);
+        border: 2px solid var(--pink-300);
+        border-radius: 6px 6px 10px 10px;
+        overflow: hidden;
+        box-shadow: inset 0 -6px 12px rgba(227, 120, 152, 0.12);
+      }
+
+      .gift-box-body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        background: var(--pink-400);
+      }
+
+      .gift-box-body::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 14px;
+        background: rgba(227, 120, 152, 0.35);
+      }
+
+      .gift-lid-wrap {
+        position: absolute;
+        bottom: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 118px;
+        height: 46px;
+        transform-origin: 12% 85%;
+        transition: transform 0.65s cubic-bezier(0.34, 1.38, 0.5, 1), opacity 0.5s ease;
+        z-index: 3;
+      }
+
+      .gift-lid {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 118px;
+        height: 24px;
+        background: linear-gradient(180deg, #f8b8ca 0%, #f095b0 100%);
+        border: 2px solid var(--pink-400);
+        border-radius: 6px;
+      }
+
+      .gift-lid::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        background: var(--pink-500);
+      }
+
+      .gift-bow {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 56px;
+        height: 26px;
+      }
+
+      .gift-bow::before,
+      .gift-bow::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        width: 26px;
+        height: 22px;
+        border: 4px solid var(--pink-500);
+        border-radius: 50% 50% 0 50%;
+        background: #fce4ec;
+      }
+
+      .gift-bow::before {
+        left: 3px;
+        transform: rotate(-18deg);
+      }
+
+      .gift-bow::after {
+        right: 3px;
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(18deg);
+      }
+
+      .gift-knot {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--pink-500);
+        z-index: 2;
+      }
+
+      .gift-trigger.opened .gift-lid-wrap {
+        transform: translateX(-58%) translateY(-28px) rotate(-32deg);
+        opacity: 0.92;
+      }
+
+      .gift-trigger.opened {
+        animation: none;
+        transform: scale(0.92);
+      }
+
+      .gift-hint {
+        font-size: 13.5px;
+        color: var(--pink-500);
+        font-weight: 500;
+        transition: opacity 0.25s ease;
+      }
+
+      .gift-hint.hidden {
+        opacity: 0;
+        height: 0;
+        overflow: hidden;
+        margin: 0;
+      }
+
+      .secret-message {
+        width: 100%;
+        max-width: 440px;
+        background: var(--bg-soft);
+        border: 1px solid var(--pink-200);
+        border-radius: 16px;
+        padding: 16px 18px;
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+        pointer-events: none;
+        transition: opacity 0.5s ease 0.18s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+      }
+
+      .secret-message.revealed {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .secret-primary {
+        font-size: clamp(19px, 4.8vw, 23px);
+        font-weight: 700;
+        color: var(--pink-600);
+        line-height: 1.35;
+      }
+
+      .secret-question {
+        font-size: clamp(16.5px, 4.2vw, 19px);
+        font-weight: 600;
+        color: var(--ink);
+        margin-top: 4px;
+      }
+
+      .secret-note {
+        font-size: 14.2px;
+        line-height: 1.62;
+        color: var(--ink-muted);
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--pink-200);
+      }
+
+      /* Final Page */
+      .final-footer {
+        font-size: 13px;
+        color: var(--ink-muted);
+        margin-top: 10px;
+      }
+
+      /* Bottom Navigation Bar */
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-top: 1px solid var(--pink-100);
+        background: #ffffff;
+        flex-shrink: 0;
+        gap: 8px;
+      }
+
+      .progress-dots {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--pink-200);
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        transition: width 0.25s ease, background-color 0.25s ease;
+      }
+
+      .dot.active {
+        width: 19px;
+        background: var(--pink-500);
+      }
+
+      /* Mobile tuning */
+      @media (max-width: 480px) {
+        .app-shell {
+          padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom));
+        }
+
+        .card {
+          border-radius: 16px;
+          max-height: none;
+        }
+
+        .card-header {
+          padding: 9px 12px;
+        }
+
+        .page {
+          padding: 12px 13px;
+        }
+
+        .scroll-box {
+          padding: 10px 11px;
+        }
+
+        .wish-content p,
+        .letter-card p {
+          font-size: 14.5px;
+          line-height: 1.62;
+        }
+
+        .letter-card {
+          padding: 13px 13px;
+        }
+
+        .timeline {
+          gap: 13px;
+          padding-left: 25px;
+        }
+
+        .timeline-item {
+          padding: 10px 12px;
+        }
+
+        .card-footer {
+          padding: 9px 11px;
+        }
+
+        .btn-nav {
+          padding: 7px 12px;
+          font-size: 13px;
+          min-width: 70px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .float-heart,
+        .heart-emblem,
+        .gift-trigger {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="floating-hearts" aria-hidden="true"></div>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+    <div id="sparkle-layer" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <main class="card" role="application" aria-label="New Year 2027 Wish for Nusba">
+        <header class="card-header">
+          <div class="brand-label">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span id="header-label">For Nusba</span>
+          </div>
+          <button
+            type="button"
+            id="music-toggle"
+            class="music-btn"
+            aria-pressed="false"
+            aria-label="Turn background piano music on"
+          >
+            <span class="music-bars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span id="music-text">Music Off</span>
+          </button>
+        </header>
+
+        <section class="pages-viewport" id="pages-viewport">
+          <!-- Page 1: Welcome Page -->
+          <article class="page active" data-page="0" data-label="Welcome">
+            <div class="page-center">
+              <div class="heart-emblem" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+              <h1 class="title-lg">Something Special for You ❤️</h1>
+              <div class="divider" aria-hidden="true"></div>
+              <p class="subtitle">My Dearest Nusba</p>
+              <button type="button" id="start-btn" class="btn-primary">
+                <span>Open Your Surprise</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Page 2: Happy New Year 2027 -->
+          <article class="page" data-page="1" data-label="New Year 2027">
+            <div class="page-center">
+              <p class="eyebrow">01 January</p>
+              <h2 class="title-lg">Happy New Year</h2>
+              <div class="year-badge">2027</div>
+              <div class="divider" aria-hidden="true"></div>
+              <p class="lead-text">
+                নতুন বছরের শুরুতে তোমার জন্য ছোট্ট একটি উপহার, আমার প্রিয় নূশবা। ❤️
+              </p>
+            </div>
+          </article>
+
+          <!-- Page 3: My New Year Wish (Exact verbatim text) -->
+          <article class="page" data-page="2" data-label="My New Year Wish">
+            <div class="page-heading">
+              <h2>My New Year Wish</h2>
+              <div class="thin-line" aria-hidden="true"></div>
+            </div>
+            <div class="scroll-box" id="wish-scroll">
+              <div class="wish-content">
+                <p class="wish-date">তারিখ: ০১ জানুয়ারি, ২০২৭</p>
+                <p class="wish-salutation">আমার প্রিয় মহারানী, আমার নূশবা, ❤️</p>
+
+                <p>দেখতে দেখতে আরও একটা বছর শেষ হয়ে গেল। ভাবতে পারো, আমরা আবারও একটা নতুন বছরের শুরুতে দাঁড়িয়ে আছি! মনে হচ্ছে এই তো সেদিন ২০২৫ সালের শেষ রাতে তোমাকে নিয়ে কত কিছু লিখেছিলাম। অথচ দেখতে দেখতে আরও একটা বছর পার হয়ে গেল। সময় আসলেই কত দ্রুত চলে যায়, তাই না? মাঝে মাঝে পেছনের দিনগুলোর কথা ভাবলে অবাক লাগে। কত কিছু বদলে গেছে, কত নতুন স্মৃতি তৈরি হয়েছে, কতবার হেসেছি, কতবার মন খারাপ করেছি, কতবার একে অপরের ওপর রাগ করেছি, আবার সবকিছু ভুলে কথা বলেছি। সব মিলিয়ে আমাদের গল্পের আরও একটা বছর পূর্ণ হলো।
+
+                জানো নূশবা, এই বছরের শেষ মুহূর্তে দাঁড়িয়ে আমার বারবার একটা কথাই মনে হচ্ছে, এতকিছুর পরেও মানুষটা আমার জীবনে আছে। হয়তো সবসময় আমাদের মধ্যে সবকিছু ঠিকঠাক ছিল না। হয়তো অনেক সময় তোমাকে বুঝতে পারিনি, আবার অনেক সময় তুমিও আমাকে বুঝতে পারোনি। আমাদের মধ্যে রাগ হয়েছে, অভিমান হয়েছে, ভুল বোঝাবুঝি হয়েছে। কখনো কখনো এমন পরিস্থিতিও তৈরি হয়েছে, যেখানে দুজনের কেউই কাউকে একটু ছাড় দিতে চাইনি। নিজেদের ইগো নিয়ে পড়ে থেকেছি। অথচ একটা সময় পর বুঝেছি, এই ছোট ছোট বিষয়গুলোই ধীরে ধীরে একটা সুন্দর সম্পর্কের মধ্যে দূরত্ব তৈরি করে দেয়। বিশ্বাস করো, আমি কখনো চাই না আমাদের মধ্যে এমন কোনো দেয়াল তৈরি হোক, যেটা একসময় আমাদের দুজনকে আলাদা করে দেবে।
+
+                তবে একটা কথা তোমাকে আজও বলতে চাই, তোমার প্রতি আমার অনুভূতিতে কখনো কোনো কমতি আসেনি। বরং সময়ের সঙ্গে সঙ্গে তোমার প্রতি ভালোবাসাটা আরও গভীর হয়েছে। হয়তো আগের মতো সবসময় প্রকাশ করতে পারি না, হয়তো প্রতিবার সুন্দর করে বুঝিয়েও বলতে পারি না। কিন্তু তার মানে এই নয় যে অনুভূতিটা আগের মতো নেই। তুমি আমার কাছে আজও সেই মানুষটাই, যার একটা মেসেজ দেখলে অজান্তেই মুখে হাসি চলে আসে। যার মন খারাপ থাকলে নিজেরও ভালো লাগে না। যার সঙ্গে একটু ভালোভাবে কথা হলে পুরো দিনটাই অন্যরকম সুন্দর মনে হয়।
+
+                মনে আছে, আমাদের প্রথম পরিচয়ের কথা? অসীমত্বে কাজে তোমাকে প্রথম মেসেজ দেওয়া, তোমাকে আপু আর আপনি বলে ডাকছিলাম, তারপর আমাদের কথা বলা শুরু হওয়া। তখন কি আমরা কেউ জানতাম যে এই সাধারণ কথাবার্তাগুলো একদিন এত সুন্দর একটা গল্পের অংশ হয়ে যাবে? তোমাকে আমার ডিপার্টমেন্টে নিয়ে আসা, প্রতিদিন কথা বলা, Instagram এ অ্যাড হওয়া, তোমার ভাইয়া ডাকাটা বন্ধ করার জন্য আমার কত বায়না, এখন ভাবলে নিজের কাছেই হাসি পায়। অথচ সেই ছোট ছোট ঘটনাগুলোই আজ আমার কাছে কত মূল্যবান!
+
+                আর আমাদের সেই প্রথম ভয়েস কলে কথা বলার কথা তো ভুলে যাওয়ার কোনো উপায়ই নেই। ২২ ডিসেম্বর ২০২৪, রবিবার, দুপুর ১২:২৭ মিনিট। সময়টা হয়তো তোমার কাছে খুব সাধারণ একটা সময়, কিন্তু আমার কাছে এটা একটা সুন্দর স্মৃতি। সেদিন কখন যে এতক্ষণ কথা বলে ফেলেছিলাম, বুঝতেই পারিনি। হয়তো প্রিয় মানুষের সঙ্গে কথা বললে সময়ের হিসাব এমনভাবেই হারিয়ে যায়। তোমার সঙ্গে কাটানো এমন কত মুহূর্ত আছে, যেগুলো হয়তো তোমার মনে নেই, কিন্তু আমার কাছে এখনো অনেক স্পেশাল। কিছু স্মৃতি মানুষ ইচ্ছা করলেই ভুলতে পারে না। আর তুমি তো আমার জীবনের এমন একটা অংশ, যার সঙ্গে জড়িয়ে থাকা স্মৃতিগুলো ভুলে থাকা আমার পক্ষে অসম্ভব।
+
+                জানো, একটা বিষয় আমি বুঝতে পেরেছি। একটা মানুষকে ভালোবাসা মানে শুধু তার ভালো সময়গুলোতে পাশে থাকা নয়। তার মন খারাপ, অভিমান, রাগ, ভয়, কষ্ট সবকিছুকেই আপন করে নেওয়া। আমি জানি না আমি কতটা ভালোবাসতে পেরেছি তোমাকে, কতটা তোমাকে বুঝতে পেরেছি। তবে এটুকু জানি, তোমার ভালো থাকাটা আমার কাছে অনেক Important. তুমি হাসিখুশি থাকলে আমারও ভালো লাগে। তোমার কোনো সমস্যা হলে, সেটা আমার মতো solve করার ইচ্ছা করে। তোমার কোনো কিছু নিয়ে মন খারাপ থাকলে ইচ্ছা করে সবকিছু পাশে রেখে তোমার কথা শুনি। হয়তো সব সমস্যার সমাধান আমার কাছে নেই, কিন্তু তোমার খারাপ সময়ে অন্তত একজন মানুষ হিসেবে পাশে থাকতে চাই সারাজীবন।
+
+                তুমি হয়তো অনেক সময় বুঝতে পারো না, তোমার ছোট ছোট বিষয়গুলোও আমার কাছে কতটা গুরুত্বপূর্ণ। তোমার একটা সুন্দর করে কথা বলা, হঠাৎ করে খোঁজ নেওয়া, আমাকে নিয়ে একটু ভাবা, কিংবা কোনো কিছুতে আমার হেল্প চাওয়া। এসব আমার কাছে অনেক স্পেশাল। তোমার কাছে হয়তো এগুলো খুব সাধারণ ব্যাপার, কিন্তু আমার কাছে এগুলোই ভালো থাকার কারণ। তুমি যখন আমাকে, তোমার আপন মানুষ মনে করে কোনো কথা বলো, তখন সত্যিই নিজেকে অনেক ভাগ্যবান মনে হয়।
+
+                আর একটা কথা, তোমার প্রতি আমার কৃতজ্ঞতার জায়গাটা কখনো ছোট করে দেখার মতো নয়। আমার জীবনে আসার জন্য অনেক অনেক ধন্যবাদ। আমার হাসির কারণ হওয়ার জন্য ধন্যবাদ। আমার খারাপ সময়ে কথা বলার জন্য, আমাকে বোঝার চেষ্টা করার জন্য, আমার পাশে থাকার জন্য ধন্যবাদ। এমন অনেক সময় গেছে, যখন হয়তো আমি নিজেই নিজের সঙ্গে ঠিক ছিলাম না, কিন্তু তোমার সঙ্গে একটু কথা বললেই মনটা ভালো হয়ে যেত। তুমি হয়তো কখনো বুঝতেও পারোনি, তোমার সামান্য একটা ভালো ব্যবহার আমার পুরো দিনটাকে কতটা সুন্দর করে দিতে পারে।
+
+                তবে নূশবা, শুধু ভালো ভালো কথাই বলতে চাই না। নতুন বছর শুরু করার আগে তোমার কাছে কিছু ক্ষমাও চেয়ে নিতে চাই।<p>
+
+                <div class="sorry-block">
+                  <p>Sorry for being rude sometimes.</p>
+                  <p>Sorry for my anger and unnecessary arguments.</p>
+                  <p>Sorry for not understanding you properly.</p>
+                  <p>Sorry for the times I made you feel bad.</p>
+                  <p>Sorry for my mood swings.</p>
+                  <p>Sorry for all the misunderstandings between us.</p>
+                  <p>Sorry if I ever made you feel unimportant.</p>
+                  <p>Sorry for the moments when you needed me, but I couldn't be there.</p>
+                  <p>And lastly, sorry for all the little things that hurt you, even when I didn't mean to.</p>
+                </div>
+
+                আমি জানি শুধু সরি বললেই সবকিছু ঠিক হয়ে যায় না। কিছু কষ্ট থেকে যায়, কিছু কথা মনে থেকে যায়। কিন্তু আমি সত্যিই চেষ্টা করবো যেন ভবিষ্যতে আমার কারণে তোমাকে এমন কোনো কিছুর মুখোমুখি হতে না হয়। আমিও চাই নিজের ভুলগুলো বুঝতে, নিজেকে একটু পরিবর্তন করতে। কারণ একটা সম্পর্কের মধ্যে শুধু ভালোবাসি বললেই হয় না, সেই ভালোবাসার দায়িত্বও নিতে হয়। দুজনেরই একে অপরকে বোঝার চেষ্টা করতে হয়। একজন রাগ করলে অন্যজনকে একটু শান্ত থাকতে হয়। একজন অভিমান করলে অন্যজনকে সেই অভিমান ভাঙানোর চেষ্টা করতে হয়। সবসময় কে ঠিক আর কে ভুল, সেটা প্রমাণ করার চেয়ে সম্পর্কটা ঠিক রাখা অনেক বেশি গুরুত্বপূর্ণ। আমি চাই নতুন বছরে আমাদের মধ্যে এই পরিবর্তনটা আসুক। আমাদের দুজনের ইগোটা যেন পুরোনো বছরের সঙ্গেই শেষ হয়ে যায়। আমরা যেন আর ছোট ছোট বিষয় নিয়ে দিনের পর দিন কথা বন্ধ করে না রাখি। কোনো কিছু খারাপ লাগলে সেটা জমিয়ে না রেখে একে অপরকে বুঝিয়ে বলি। রাগ হলে রাগ করব, অভিমান হলে অভিমান করব, ঝগড়াও হয়তো হবে, কিন্তু দিন শেষে যেন দুজনের কেউই কাউকে হারানোর মতো পরিস্থিতি তৈরি না করি। কারণ আমি চাই না কোনো সামান্য ভুল বোঝাবুঝির কারণে আমাদের এতদিনের সুন্দর স্মৃতিগুলো একসময় কষ্টের কারণ হয়ে দাঁড়াক। আর একটা কথা মনে রেখো, একটা সম্পর্ক শুধু দুজন মানুষের একসঙ্গে থাকার নাম নয়। এটা দুজন মানুষের একে অপরের প্রতি সম্মান, বিশ্বাস, যত্ন এবং দায়িত্বের জায়গা। আমি চাই তুমি আমার কাছে শুধু ভালোবাসার মানুষ হয়েই থেকো না, আমার সবচেয়ে ভালো বন্ধু হয়েও থেকো। এমন একজন মানুষ, যার কাছে নিজের সব কথা নির্দ্বিধায় বলতে পারব। যার কাছে নিজের দুর্বলতাগুলো লুকাতে হবে না। যার সঙ্গে হাসতে পারব, মন খারাপ হলে কাঁদতে পারব, নিজের ভবিষ্যৎ নিয়ে স্বপ্ন দেখতে পারব। আর তুমিও যেন আমার কাছে এমন একটা নিরাপদ জায়গা খুঁজে পাও, যেখানে তোমাকে কোনো কিছু লুকাতে হবে না।
+
+                জানো নূশবা, আমি যখন ভবিষ্যতের কথা ভাবি, তখন সেখানে তোমাকে দেখতে খুব ইচ্ছা করে। জানি না আমাদের ভাগ্যে কী লেখা আছে। জানি না ভবিষ্যৎ আমাদের কোথায় নিয়ে যাবে। তবে আমার ইচ্ছেটা খুব সাধারণ। আমি চাই জীবনের প্রতিটি গুরুত্বপূর্ণ মুহূর্তে তোমাকে পাশে পেতে। আজকের মতো শুধু নতুন বছরের শুভেচ্ছা জানিয়ে থেমে যেতে চাই না। আমি চাই ভবিষ্যতের প্রতিটি নতুন বছরেও তোমাকে এভাবেই wish করতে। ৩১ ডিসেম্বরের শেষ মুহূর্তে তোমার সঙ্গে পুরোনো বছরের গল্প করতে চাই, আর ১ জানুয়ারির প্রথম মুহূর্তে তোমাকে নিয়ে নতুন স্বপ্ন দেখতে চাই। একসময় যেন পেছনে ফিরে বলতে পারি, দেখো, এত বছর পেরিয়ে গেল, অথচ আমাদের গল্পটা এখনো চলছে।
+
+                হয়তো একদিন আমাদের দুজনের জীবনে অনেক ব্যস্ততা আসবে। কাজ থাকবে, দায়িত্ব থাকবে, নিজের নিজের অনেক চিন্তা থাকবে। হয়তো প্রতিদিন আগের মতো এতক্ষণ কথা বলার সুযোগও হবে না। কিন্তু আমি চাই, ব্যস্ততার মাঝেও আমরা যেন একে অপরের জন্য একটু সময় বের করে নিই। কারণ ভালোবাসার মানুষকে সময় দেওয়া মানে শুধু ঘণ্টার পর ঘণ্টা কথা বলা নয়, বরং ব্যস্ততার মাঝেও তাকে মনে রাখা, তার খোঁজ নেওয়া এবং তাকে অনুভব করানো যে সে এখনো গুরুত্বপূর্ণ।</p>
+
+                আর তোমাকে নিয়ে আমার ছোট ছোট স্বপ্নগুলো তো আছেই। তোমার ছোট ছোট ইচ্ছেগুলো পূরণ করতে চাই। তোমার পছন্দের জিনিসগুলো মনে রাখতে চাই। কোনো একদিন তোমার মন খারাপ থাকলে তোমাকে নিয়ে কোথাও ঘুরতে যেতে চাই। তোমার সঙ্গে অনেক গল্প করতে চাই। একসঙ্গে হাসতে চাই, ছবি তুলতে চাই, সুন্দর সুন্দর স্মৃতি তৈরি করতে চাই। তোমার পছন্দের গান শুনতে চাই, তোমার পছন্দের জায়গাগুলো দেখতে চাই। হয়তো সবকিছু একসঙ্গে সম্ভব হবে না, কিন্তু চেষ্টা করতে তো কোনো বাধা নেই। তোমার বড় বড় স্বপ্নগুলো পূরণ করতে পারব কি না জানি না, তবে তোমার ছোট ছোট শখগুলো পূরণ করার চেষ্টা আমি সবসময় করতে চাই।
+
+                আর একটা কথা, তুমি কখনো নিজেকে একা মনে করো না। জীবনে এমন সময় আসতেই পারে যখন কিছুই ভালো লাগবে না, সবকিছু এলোমেলো মনে হবে। তখন নিজের মনের কথাগুলো চেপে রেখো না। আমাকে বলো। তোমার কথা শুনতে আমার ভালো লাগে। তোমার আনন্দের গল্প যেমন শুনতে চাই, তেমনি তোমার কষ্টের কথাগুলোও শুনতে চাই। সবসময় হয়তো তোমাকে সঠিক সিদ্ধান্ত দিতে পারব না, কিন্তু মন দিয়ে তোমার কথা গুলো শুনব। তোমার পাশে থাকার চেষ্টা করব। আমি চাই, তুমি শুধু আমার সঙ্গে ভালো সময়গুলো ভাগ করে নেবে এমন না, খারাপ সময়েও যেন আমাকে নিজের মানুষ মনে করো।
+
+                নূশবা, একটা বিষয় জানো? পৃথিবীতে অনেক মানুষ আসে, অনেকের সঙ্গে পরিচয় হয়, অনেকের সঙ্গে কথা হয়। কিন্তু সবার জন্য মনের মধ্যে আলাদা একটা জায়গা তৈরি হয় না। তোমার জন্য সেই জায়গাটা কীভাবে তৈরি হয়েছে, সেটা হয়তো আমি নিজেও ঠিকভাবে ব্যাখ্যা করতে পারব না। তোমাকে ভালো লাগার পেছনে একটা নির্দিষ্ট কারণ খুঁজে পাওয়া অনেক কঠিন। কারণ তোমার সঙ্গে জড়িয়ে থাকা প্রতিটি ছোট ছোট বিষয়ই আমার ভালো লাগার অংশ হয়ে গেছে। তোমার হাসি, তোমার রাগ, তোমার অভিমান, তোমার বাচ্চামি, তোমার যত্ন নেওয়ার, সবকিছু মিলিয়েই তুমি আমার কাছে তুমি। আর আমি তোমাকে ঠিক এই মানুষ হিসেবেই চাই।
+
+                আমি জানি না ভবিষ্যতে আমাদের গল্পের শেষটা কেমন হবে। হয়তো আমরা একসঙ্গে অনেক সুন্দর দিন কাটাব, হয়তো অনেক কঠিন সময়ের মধ্য দিয়েও যেতে হবে। হয়তো সব স্বপ্ন একদিন পূরণ হবে, আবার কিছু স্বপ্ন অপূর্ণও থেকে যেতে পারে। কিন্তু একটা বিষয় আমি চাই, পরিস্থিতি যেমনই হোক, আমরা যেন একে অপরের প্রতি সত্য থাকি। বিশ্বাসটা যেন কখনো নষ্ট না হয়। কারণ ভালোবাসার মানুষকে হারানোর ভয়টা অনেক সময় তাকে হারানোর থেকেও বেশি কষ্ট দেয়। আমি চাই না আমাদের মধ্যে এমন কোনো ভয় থাকুক। আমরা যেন একে অপরকে বিশ্বাস করতে পারি, নিশ্চিন্তে নিজেদের মনের কথাগুলো বলতে পারি।
+
+                তোমাকে একটা কথা আবারও মনে করিয়ে দিতে চাই। আমি তোমাকে শুধু আজকের জন্য চাই না। শুধু কয়েকটা সুন্দর দিন কাটানোর জন্য চাই না। আমি চাই তোমাকে আমার সারাজীবনের সঙ্গী হিসেবে। তোমার সঙ্গে বয়স বাড়াতে চাই, সময়ের সঙ্গে আরও বড় হতে চাই। একসময় যখন আমাদের আজকের এই ছোট ছোট ঝগড়া, অভিমান আর বাচ্চামিগুলোর কথা মনে পড়বে, তখন যেন দুজন একসঙ্গে হেসে বলতে পারি, কী পাগলামিই না করতাম আমরা! আমি চাই, আমাদের গল্পে শুধু ভালোবাসার কথা না থাকুক, থাকুক একে অপরকে আগলে রাখার হাজারো গল্প।</p>
+
+                আর হ্যাঁ, আমার Future Wife, তোমার সঙ্গে এখনো অনেক হিসাব বাকি। অনেক জায়গায় ঘুরতে যাওয়া বাকি, অনেক গল্প করা বাকি, অনেক ছবি তোলা বাকি, অনেক স্বপ্ন পূরণ করা বাকি। তোমার সঙ্গে একসঙ্গে বসে চা খাওয়া, বৃষ্টির দিনে গল্প করা, কোনো এক বিকেলে পাশাপাশি হাঁটা, মন খারাপের দিনে একে অপরকে সময় দেওয়া, এমন সুন্দর সুন্দর মুহূর্তগুলো এখনো পূরণ করা বাকি। জানি না কখন, কীভাবে সবকিছু হবে। তবে ইচ্ছেগুলো খুব যত্ন করে মনের মধ্যে রেখে দিয়েছি।</p>
+
+                এবার নতুন বছর নিয়ে কিছু বলি। ২০২৭ সালটা তোমার জীবনে অনেক সুন্দর কিছু নিয়ে আসুক। তোমার যত স্বপ্ন আছে, একে একে সব পূরণ হোক। পড়াশোনা, ক্যারিয়ার, পরিবার, নিজেরজীবন, প্রতিটি জায়গায় তুমি সফল হও। তোমার জীবনে এমন কোনো কষ্ট যেন না আসে, যেটা তোমার হাসিটাকে কেড়ে নেয়। তুমি সবসময় সুস্থ থাকো, নিরাপদে থাকো, ভালো থাকো। তোমার প্রতিটি দিন আনন্দে কাটুক। তুমি যে জিনিসগুলো পাওয়ার জন্য পরিশ্রম করছো, আল্লাহ যেন সেগুলো তোমাকে খুব সহজেই পাইয়ে দেয়। আমি প্রতিদিন তোমার জন্য দোয়া করি, হয়তো সবসময় মুখে বলি না। আল্লাহর কাছে চাই, তোমার জীবনটা সুন্দর হোক। তোমার প্রতিটি ভালো ইচ্ছা পূরণ হোক। আম্মি-বাবা ভালো থাকুক। তোমার জীবনে কোনো বিপদ এলে আল্লাহ যেন তোমাকে সেখান থেকে রক্ষা করেন। আর আমাদের জন্যও দোয়া করি, যেন আমাদের মধ্যে ভালোবাসা আর বোঝাপড়াটা দিন দিন আরও সুন্দর হয়। আল্লাহ যদি আমাদের একসঙ্গে রাখার ফয়সালা করে থাকেন, তাহলে যেন আমাদের জন্য সেই পথটা সহজ করে দেবে।
+
+                সবশেষে তোমাকে একটা কথা বলতে চাই। হয়তো আমি সবসময় তোমাকে ঠিকভাবে ভালোবাসা বোঝাতে পারি না। হয়তো আমার কথায়, কাজে কিংবা আচরণে অনেক সময় তোমার মনে কষ্ট হয়। কিন্তু তুমি আমার কাছে কতটা গুরুত্বপূর্ণ, সেটা কোনো একটা মেসেজ দিয়ে পুরোপুরি বোঝানো সম্ভব না। তুমি আমার জীবনের এমন একজন মানুষ, যার সঙ্গে জড়িয়ে আছে আমার অসংখ্য অনুভূতি, অনেক স্মৃতি এবং অনেক স্বপ্ন। তোমাকে নিয়ে আমার ভাবনাগুলো হয়তো কখনো বাস্তব হবে, হয়তো কিছু অপূর্ণ থেকে যাবে। কিন্তু তোমার জন্য আমার মনের মধ্যে যে ভালো চাওয়াটা আছে, সেটা সবসময় থাকবে। তুমি জানো, আমি সবসময় চাই তোমার গল্পের একজন গুরুত্বপূর্ণ মানুষ হয়ে থাকতে। এমন একজন, যার কথা মনে পড়লে তোমার মুখে হাসি আসে। এমন একজন, যার কাছে তুমি নিজের সব কথা বলতে পারো। এমন একজন, যার ওপর অভিমান করলেও দিন শেষে ফিরে আসতে ইচ্ছা করে। আমি চাই তোমার জীবনে আমার উপস্থিতিটা তোমার জন্য শান্তির কারণ হোক, কখনো বোঝা কিংবা কষ্টের কারণ না হোক।
+
+                তোমাকে একটা ছোট্ট প্রশ্ন করি, মহারানী? নতুন বছরের প্রতিটি দিন, প্রতিটি মাস, প্রতিটি আনন্দ আর প্রতিটি কঠিন সময়ে আমার পাশে এভাবেই থাকবে তো? আমাদের মধ্যে যত অভিমানই হোক, আমরা কি দুজন মিলে সেগুলো কাটিয়ে উঠতে পারব না? নিজেদের ভুলগুলো শুধরে নিয়ে আরও সুন্দর একটা সম্পর্ক তৈরি করতে পারব না? আমরা কিন্তু চেষ্টা করলে সত্যিই পারব। 
+
+                দেখো, ২০২৬ সালটা শেষ হয়ে গেল। এই বছরে হয়তো অনেক কিছু পেয়েছি, আবার অনেক কিছু হারিয়েছিও। কিন্তু তোমাকে নিয়ে আমার অনুভূতিগুলো আজও আমার কাছে অনেক মূল্যবান। নতুন বছরে নতুন করে সবকিছু সুন্দরভাবে শুরু করতে চাই। পুরোনো বছরের কষ্টগুলোকে পেছনে রেখে, ভুলগুলো থেকে শিক্ষা নিয়ে, নতুন কিছু সুন্দর স্মৃতি তৈরি করতে চাই তোমার সঙ্গে। আর হ্যাঁ, তোমাকে ভালোবাসার জন্য নতুন বছরের অপেক্ষা করতে হয় না। ২০২৪ এ ভালোবেসেছি, ২০২৫-এ ভাবেসেছি, ২০২৬-এও ভালোবেসেছি, ২০২৭ এও ভালোবাসব। বছর বদলাবে, ক্যালেন্ডারের তারিখ বদলাবে, আমাদের বয়স বাড়বে, জীবনের পরিস্থিতি বদলাবে, কিন্তু আমার মনের মধ্যে তোমার জায়গাটায় তুমি যেন সবসময় একইভাবে থেকে যাবে। আমি তোমাকে সারাজীবন ভালোবাসতে চাই।
+
+                <p class="wish-highlight">Happy New Year, My Nusba!</p>
+
+                <p>আমার পিচ্চি মহারানী, আমার কলিজা, আমার সবচেয়ে প্রিয় মানুষ, তোমার নতুন বছরটা অনেক অনেক সুন্দর হোক। তোমার মুখের হাসিটা কখনো হারিয়ে না যাক। তোমার চোখে সবসময় স্বপ্ন থাকুক, মনে শান্তি থাকুক আর জীবনে ভালোবাসা থাকুক। তুমি তোমার মতো করে অনেক বড় হও, অনেক সফল হও। আর জীবনের প্রতিটি সুন্দর মুহূর্তে যেন তুমি আমার পাশে থেকো। একটা কথা মনে রেখো, সব গল্পের শেষটা আমরা জানি না। কিছু গল্পের শেষ হয়, কিছু গল্প অসম্পূর্ণ থেকে যায়, আবার কিছু গল্প সময়ের সঙ্গে আরও সুন্দর হয়ে ওঠে। আমি শুধু চাই, আমাদের গল্পটা যেন কখনো অযত্নে হারিয়ে না যায়। সময় যতই বদলাক, দূরত্ব যতই আসুক, তোমার প্রতি আমার যত্ন আর ভালোবাসাটা যেন কখনো কমে না যায়। তোমাকে হয়তো প্রতিদিন নতুন করে বলব না যে ভালোবাসি, কিন্তু প্রতিদিনই চাইব তুমি ভালো থাকো। আর কোনো একদিন যদি আমার আজকের এই লেখাগুলো একসঙ্গে পড়ে দেখার সুযোগ হয়, তখন যেন বুঝতে পারো, এই মানুষটা সত্যিই তোমাকে নিয়ে কত স্বপ্ন দেখত।</p>
+
+                <p>I love you, Nusba. More than I can ever explain in words. 🥺❤️ আর নতুন বছরের অনেক অনেক শুভেচ্ছা, আমার Future Wife!</p>
+
+                <div class="wish-signoff">
+                  ইতি,<br />
+                  তোমার সেই ফারদিন সাহেব,<br />
+                  যে প্রতিা বছরেই সব সময় তোমাকেই পাশে চায়। ❤️
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 4: Our Little Story (Date + 1 line each) -->
+          <article class="page" data-page="3" data-label="Our Little Story">
+            <div class="page-heading">
+              <h2>Our Little Story</h2>
+              <div class="thin-line" aria-hidden="true"></div>
+            </div>
+            <div class="timeline-wrap">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">16 August 2024</div>
+                  <div class="timeline-line">Our First Conversation.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">22 December 2024</div>
+                  <div class="timeline-line">Our First Voice Call, Sunday, 12:27 PM.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">01 January 2026</div>
+                  <div class="timeline-line">First Proposal.</div>
+                </div>
+                <div class="timeline-item highlight">
+                  <div class="timeline-date">01 January 2027</div>
+                  <div class="timeline-line">A Little More New Year with 2027.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 5: A Letter for You (Exact verbatim text) -->
+          <article class="page" data-page="4" data-label="A Letter for You">
+            <div class="page-heading">
+              <h2>A Letter for You</h2>
+              <div class="thin-line" aria-hidden="true"></div>
+            </div>
+            <div class="scroll-box">
+              <div class="letter-card">
+                <p class="letter-salutation">My Dearest Nusba,❤️</p>
+                <p>অনেক দিন ধরেই তোমাকে কিছু কথা বলতে চেয়েছি। কিন্তু কখনো ঠিকভাবে বলা হয়ে ওঠেনি। আজ এই নতুন বছরের শুরুতে তোমাকে আমার মনের কথাগুলো বলতে চাই। জানো, ১৬ আগস্ট ২০২৪ এ তোমার সঙ্গে প্রথম কথা বলার পর থেকে কখন যে তুমি আমার কাছে এতটা গুরুত্বপূর্ণ হয়ে উঠেছ, নিজেও বুঝতে পারিনি। ধীরে ধীরে তোমার সঙ্গে কথা বলা, তোমার খোঁজ নেওয়া, তোমার হাসি, রাগ, অভিমান সবকিছুই আমার কাছে বিশেষ হয়ে উঠেছে। আমি জানি না ভবিষ্যতে আমাদের গল্পটা কোথায় গিয়ে পৌঁছাবে। তবে আমি চাই, সেই গল্পের প্রতিটি সুন্দর অধ্যায়ে তুমি থাকো। তোমার সঙ্গে আরও অনেক স্মৃতি তৈরি করতে চাই, তোমার হাসির কারণ হতে চাই এবং জীবনের সুন্দর মুহূর্তগুলো তোমার সঙ্গে ভাগ করে নিতে চাই। ০১/০১/২০২৬ তারিখ তোমাকে প্রথম প্রপোজ করেছিলাম৷ আজও আবার প্রপোজ করলাম।</p>
+                <p>Nusba, I LOVE YOU! ❤️ আমি তোমাকে সত্যিই অনেক ভালোবাসি। তোমাকে আমার জীবনের একজন বিশেষ মানুষ হিসেবে পাশে চাই। তোমার সঙ্গে শুধু সুন্দর মুহূর্ত নয়, জীবনের প্রতিটি পরিস্থিতি ভাগ করে নিতে চাই।</p>
+                <p class="letter-proposal">Will you be mine? 🥺❤️</p>
+                <p class="letter-sign">With all my love,<br />Your Fardin. ❤️</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 6: Secret Surprise -->
+          <article class="page" data-page="5" data-label="Secret Surprise">
+            <div class="page-heading">
+              <h2>Secret Surprise</h2>
+              <div class="thin-line" aria-hidden="true"></div>
+            </div>
+            <div class="surprise-stage">
+              <button
+                type="button"
+                id="gift-btn"
+                class="gift-trigger"
+                aria-expanded="false"
+                aria-controls="secret-message"
+                aria-label="Open gift box to reveal secret message"
+              >
+                <span class="gift-shadow" aria-hidden="true"></span>
+                <span class="gift-lid-wrap" aria-hidden="true">
+                  <span class="gift-bow"><span class="gift-knot"></span></span>
+                  <span class="gift-lid"></span>
+                </span>
+                <span class="gift-box-body" aria-hidden="true"></span>
+              </button>
+
+              <p id="gift-hint" class="gift-hint">Tap the gift box to open</p>
+
+              <div id="secret-message" class="secret-message" aria-live="polite">
+                <p class="secret-primary">Nusba, I LOVE YOU! ❤️</p>
+                <p class="secret-question">Will you be mine? 🥺❤️</p>
+                <p class="secret-note">
+                  তোমার অনুভূতি এবং সিদ্ধান্ত আমার কাছে সবচেয়ে গুরুত্বপূর্ণ। তোমার উত্তর যাই হোক, আমি চাই তুমি মন থেকে সেটাই বলো।
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Page 7: Final Page -->
+          <article class="page" data-page="6" data-label="Final Page">
+            <div class="page-center">
+              <div class="heart-emblem" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+              <h2 class="title-lg">Happy New Year, <span class="title-accent">Nusba!</span> ❤️</h2>
+              <p class="subtitle">With Love, Fardin.</p>
+              <div class="divider" aria-hidden="true"></div>
+              <p class="final-footer">Crafted with love, just for Nusba. - Fardin ❤️</p>
+            </div>
+          </article>
+        </section>
+
+        <footer class="card-footer">
+          <button type="button" id="back-btn" class="btn-nav btn-back" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="m12 19-7-7 7-7"></path>
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <div class="progress-dots" id="progress-dots" aria-label="Page navigation"></div>
+
+          <button type="button" id="next-btn" class="btn-nav btn-next">
+            <span id="next-label">Next</span>
+            <svg id="next-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const pages = Array.from(document.querySelectorAll('.page'));
+        const backBtn = document.getElementById('back-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const nextLabel = document.getElementById('next-label');
+        const nextIcon = document.getElementById('next-icon');
+        const startBtn = document.getElementById('start-btn');
+        const dotsWrap = document.getElementById('progress-dots');
+        const headerLabel = document.getElementById('header-label');
+
+        const giftBtn = document.getElementById('gift-btn');
+        const giftHint = document.getElementById('gift-hint');
+        const secretMessage = document.getElementById('secret-message');
+
+        const musicBtn = document.getElementById('music-toggle');
+        const musicText = document.getElementById('music-text');
+
+        const heartsContainer = document.getElementById('floating-hearts');
+        const sparkleLayer = document.getElementById('sparkle-layer');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+
+        let currentIndex = 0;
+        let confettiAnimId = null;
+        let confettiParticles = [];
+
+        // Build progress dots
+        const dots = pages.map((page, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = idx === 0 ? 'dot active' : 'dot';
+          dot.setAttribute('aria-label', 'Go to page ' + (idx + 1) + ': ' + (page.dataset.label || ''));
+          dot.addEventListener('click', () => goToPage(idx));
+          dotsWrap.appendChild(dot);
+          return dot;
+        });
+
+        function updateNavUI() {
+          const isFirst = currentIndex === 0;
+          const isLast = currentIndex === pages.length - 1;
+
+          backBtn.disabled = isFirst;
+          if (isLast) {
+            nextLabel.textContent = 'Start';
+            nextIcon.innerHTML = '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path>';
+          } else {
+            nextLabel.textContent = 'Next';
+            nextIcon.innerHTML = '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>';
+          }
+
+          dots.forEach((d, i) => {
+            d.classList.toggle('active', i === currentIndex);
+            d.setAttribute('aria-current', i === currentIndex ? 'page' : 'false');
+          });
+
+          const label = pages[currentIndex].dataset.label || 'For Nusba';
+          headerLabel.textContent = currentIndex === 0 ? 'For Nusba' : label;
+        }
+
+        function goToPage(targetIndex) {
+          if (targetIndex < 0 || targetIndex >= pages.length || targetIndex === currentIndex) {
+            return;
+          }
+
+          const goingForward = targetIndex > currentIndex;
+          const prevPage = pages[currentIndex];
+          const nextPage = pages[targetIndex];
+
+          prevPage.classList.remove('active', 'leaving-back', 'leaving-next');
+          prevPage.classList.add(goingForward ? 'leaving-next' : 'leaving-back');
+
+          currentIndex = targetIndex;
+          nextPage.classList.remove('leaving-back', 'leaving-next');
+          // Reset internal scroll on entry so user starts at the top
+          const innerScroll = nextPage.querySelector('.scroll-box');
+          if (innerScroll) {
+            innerScroll.scrollTop = 0;
+          }
+          nextPage.classList.add('active');
+
+          updateNavUI();
+
+          if (currentIndex === 1) {
+            launchConfetti();
+          }
+        }
+
+        backBtn.addEventListener('click', () => goToPage(currentIndex - 1));
+        nextBtn.addEventListener('click', () => {
+          if (currentIndex === pages.length - 1) {
+            goToPage(0);
+          } else {
+            goToPage(currentIndex + 1);
+          }
+        });
+        startBtn.addEventListener('click', () => goToPage(1));
+
+        // Keyboard arrows for desktop convenience (only when not focused inside scroll/text input)
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            if (currentIndex < pages.length - 1) goToPage(currentIndex + 1);
+          } else if (e.key === 'ArrowLeft') {
+            if (currentIndex > 0) goToPage(currentIndex - 1);
+          }
+        });
+
+        // Secret Gift Box
+        giftBtn.addEventListener('click', (e) => {
+          const isOpen = giftBtn.classList.toggle('opened');
+          giftBtn.setAttribute('aria-expanded', String(isOpen));
+          secretMessage.classList.toggle('revealed', isOpen);
+          giftHint.classList.toggle('hidden', isOpen);
+
+          if (isOpen) {
+            const rect = giftBtn.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height * 0.42;
+            for (let i = 0; i < 14; i++) {
+              const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
+              const dist = 42 + Math.random() * 58;
+              spawnSparkle(cx, cy, Math.cos(angle) * dist, Math.sin(angle) * dist - 18, i % 2 === 0 ? 'heart' : 'star');
+            }
+            launchConfetti(42);
+            e.stopPropagation();
+          }
+        });
+
+        // Floating Soft Pink Hearts
+        function spawnFloatingHeart() {
+          const heart = document.createElement('span');
+          heart.className = 'float-heart';
+          heart.textContent = Math.random() > 0.35 ? '♥' : '♡';
+          const size = 11 + Math.random() * 13;
+          const left = Math.random() * 100;
+          const duration = 9 + Math.random() * 7;
+          const drift = (Math.random() - 0.5) * 56;
+          const rot = (Math.random() - 0.5) * 34;
+
+          heart.style.left = left + 'vw';
+          heart.style.fontSize = size + 'px';
+          heart.style.animationDuration = duration + 's';
+          heart.style.setProperty('--drift', drift + 'px');
+          heart.style.setProperty('--rot', rot + 'deg');
+
+          heartsContainer.appendChild(heart);
+          setTimeout(() => heart.remove(), duration * 1000 + 200);
+        }
+
+        // Seed a few gentle hearts and keep flowing softly
+        for (let i = 0; i < 5; i++) {
+          setTimeout(spawnFloatingHeart, i * 650);
+        }
+        setInterval(spawnFloatingHeart, 1900);
+
+        // Star / Sparkle Click Effect (Night Sky Effect adapted gently for White & Soft Pink theme)
+        function spawnSparkle(x, y, tx, ty, kind) {
+          const el = document.createElement('span');
+          el.className = 'click-sparkle';
+          const colors = ['#e37898', '#f2a4bc', '#cf5679', '#e8b97c'];
+          el.style.color = colors[Math.floor(Math.random() * colors.length)];
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+          el.style.fontSize = (kind === 'heart' ? 12 + Math.random() * 6 : 10 + Math.random() * 9) + 'px';
+          el.style.setProperty('--tx', tx + 'px');
+          el.style.setProperty('--ty', ty + 'px');
+          el.style.setProperty('--sr', (Math.random() * 110 - 55) + 'deg');
+          el.textContent = kind === 'heart' ? '♥' : (Math.random() > 0.45 ? '✦' : '✧');
+
+          sparkleLayer.appendChild(el);
+          setTimeout(() => el.remove(), 820);
+        }
+
+        document.addEventListener('pointerdown', (e) => {
+          const count = 4;
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 16 + Math.random() * 28;
+            spawnSparkle(
+              e.clientX,
+              e.clientY,
+              Math.cos(angle) * dist,
+              Math.sin(angle) * dist - 10,
+              i === 0 && Math.random() > 0.65 ? 'heart' : 'star'
+            );
+          }
+        });
+
+        // Subtle Soft-Pink Confetti Celebration (Page 2 & Gift Reveal)
+        function resizeConfetti() {
+          confettiCanvas.width = window.innerWidth;
+          confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function launchConfetti(count) {
+          const total = count || 58;
+          const palette = ['#f4a7b9', '#e37898', '#fce5ec', '#f6c78f', '#cf5679', '#f7ccd9'];
+          for (let i = 0; i < total; i++) {
+            confettiParticles.push({
+              x: confettiCanvas.width * (0.15 + Math.random() * 0.7),
+              y: -14 - Math.random() * 90,
+              w: 5 + Math.random() * 5,
+              h: 7 + Math.random() * 6,
+              color: palette[Math.floor(Math.random() * palette.length)],
+              vx: (Math.random() - 0.5) * 2.1,
+              vy: 1.9 + Math.random() * 2.6,
+              angle: Math.random() * Math.PI * 2,
+              spin: (Math.random() - 0.5) * 0.14,
+              opacity: 0.9,
+            });
+          }
+          if (!confettiAnimId) {
+            tickConfetti();
+          }
+        }
+
+        function tickConfetti() {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confettiParticles = confettiParticles.filter((p) => p.y < confettiCanvas.height + 24 && p.opacity > 0.04);
+
+          confettiParticles.forEach((p) => {
+            p.x += p.vx + Math.sin(p.angle) * 0.45;
+            p.y += p.vy;
+            p.angle += p.spin;
+            if (p.y > confettiCanvas.height * 0.72) {
+              p.opacity -= 0.015;
+            }
+            confettiCtx.save();
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.angle);
+            confettiCtx.globalAlpha = Math.max(0, p.opacity);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+          });
+
+          if (confettiParticles.length > 0) {
+            confettiAnimId = requestAnimationFrame(tickConfetti);
+          } else {
+            confettiAnimId = null;
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+        }
+
+        // Gentle Romantic Piano Instrumental (Web Audio API — zero external assets, starts ONLY on user click)
+        let audioCtx = null;
+        let masterGain = null;
+        let musicPlaying = false;
+        let loopTimer = null;
+        let stepIndex = 0;
+
+        // Tender slow arpeggio progression in F major (frequencies in Hz)
+        const pianoSequence = [
+          // Fmaj7
+          { notes: [174.61, 261.63, 329.63, 440.0], bass: 87.31, dur: 2.9 },
+          { notes: [349.23], dur: 1.4 },
+          { notes: [440.0], dur: 1.4 },
+          { notes: [523.25], dur: 2.2 },
+          // Dm7
+          { notes: [146.83, 220.0, 261.63, 349.23], bass: 73.42, dur: 2.9 },
+          { notes: [392.0], dur: 1.4 },
+          { notes: [440.0], dur: 1.4 },
+          { notes: [349.23], dur: 2.2 },
+          // Bbmaj7
+          { notes: [116.54, 233.08, 293.66, 349.23], bass: 116.54, dur: 2.9 },
+          { notes: [440.0], dur: 1.4 },
+          { notes: [392.0], dur: 1.4 },
+          { notes: [349.23], dur: 2.2 },
+          // C7sus4 -> C
+          { notes: [130.81, 261.63, 329.63, 392.0], bass: 65.41, dur: 2.9 },
+          { notes: [440.0], dur: 1.4 },
+          { notes: [392.0], dur: 1.4 },
+          { notes: [329.63], dur: 2.4 },
+        ];
+
+        function initAudio() {
+          if (audioCtx) return;
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.0001;
+
+          // Warm low-pass filter so piano feels soft and intimate
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 1350;
+          filter.Q.value = 0.6;
+
+          // Soft delay echo for natural hall warmth
+          const delay = audioCtx.createDelay();
+          delay.delayTime.value = 0.28;
+          const feedback = audioCtx.createGain();
+          feedback.gain.value = 0.24;
+          const wet = audioCtx.createGain();
+          wet.gain.value = 0.26;
+
+          masterGain.connect(filter);
+          filter.connect(audioCtx.destination);
+          filter.connect(delay);
+          delay.connect(feedback);
+          feedback.connect(delay);
+          delay.connect(wet);
+          wet.connect(audioCtx.destination);
+        }
+
+        function playPianoNote(freq, startTime, duration, volume) {
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, startTime);
+
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+          const osc2Gain = audioCtx.createGain();
+          osc2Gain.gain.value = 0.14;
+
+          osc1.connect(noteGain);
+          osc2.connect(osc2Gain);
+          osc2Gain.connect(noteGain);
+          noteGain.connect(masterGain);
+
+          noteGain.gain.setValueAtTime(0.0001, startTime);
+          noteGain.gain.linearRampToValueAtTime(volume, startTime + 0.035);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc1.stop(startTime + duration + 0.05);
+          osc2.stop(startTime + duration + 0.05);
+        }
+
+        function scheduleStep() {
+          if (!musicPlaying || !audioCtx) return;
+          const step = pianoSequence[stepIndex % pianoSequence.length];
+          const now = audioCtx.currentTime;
+
+          if (step.bass) {
+            playPianoNote(step.bass, now, step.dur * 1.15, 0.18);
+          }
+          step.notes.forEach((f, i) => {
+            playPianoNote(f, now + i * 0.12, step.dur, step.notes.length > 1 ? 0.13 : 0.15);
+          });
+
+          stepIndex++;
+          const waitMs = step.notes.length > 1 ? 1550 : 950;
+          loopTimer = setTimeout(scheduleStep, waitMs);
+        }
+
+        async function toggleMusic() {
+          initAudio();
+          if (audioCtx.state === 'suspended') {
+            await audioCtx.resume();
+          }
+
+          musicPlaying = !musicPlaying;
+          musicBtn.classList.toggle('playing', musicPlaying);
+          musicBtn.setAttribute('aria-pressed', String(musicPlaying));
+          musicText.textContent = musicPlaying ? 'Music On' : 'Music Off';
+          musicBtn.setAttribute(
+            'aria-label',
+            musicPlaying ? 'Turn background piano music off' : 'Turn background piano music on'
+          );
+
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          if (musicPlaying) {
+            masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+            masterGain.gain.linearRampToValueAtTime(0.52, now + 0.45);
+            scheduleStep();
+          } else {
+            clearTimeout(loopTimer);
+            masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+            masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+          }
+        }
+
+        musicBtn.addEventListener('click', toggleMusic);
+
+        // Initialize UI
+        updateNavUI();
+      })();
+    </script>
+  </body>
+</html>
